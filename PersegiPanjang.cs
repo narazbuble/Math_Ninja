@@ -1,0 +1,32 @@
+namespace MathNinja.Logic
+{
+    public class PersegiPanjang : IBangunDatar
+    {
+        public double Panjang { get; set; }
+        public double Lebar { get; set; }
+
+        public PersegiPanjang(double panjang, double lebar)
+        {
+            if (panjang <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(panjang), "Panjang harus lebih dari 0.");
+
+            if (lebar <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(lebar), "Lebar harus lebih dari 0.");
+
+            Panjang = panjang;
+            Lebar = lebar;
+        }
+
+        public double HitungLuas()
+        {
+            return Panjang * Lebar;
+        }
+
+        public double HitungKeliling()
+        {
+            return 2 * (Panjang + Lebar);
+        }
+    }
+}

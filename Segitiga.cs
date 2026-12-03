@@ -2,46 +2,48 @@ namespace MathNinja.Logic
 {
     public class Segitiga : IBangunDatar
     {
-        public double Alas { get; set; }
-        public double Tinggi { get; set; }
-        public double SisiB { get; set; }
-        public double SisiC { get; set; }
+        public double Alas { get; private set; }
+        public double Tinggi { get; private set; }
+        public double SisiA { get; private set; }
+        public double SisiB { get; private set; }
+        public double SisiC { get; private set; }
 
-        public Segitiga(
-            double alas,
-            double tinggi,
-            double sisiB,
-            double sisiC)
+        public Segitiga (double alas, double tinggi, double sisi1, double sisi2, double sisi3)
         {
-            if (alas <= 0 || tinggi <= 0 ||
-                sisiB <= 0 || sisiC <= 0)
+            if (alas <= 0)
             {
-                throw new ArgumentOutOfRangeException(
-                    "Semua ukuran harus lebih dari 0.");
+                throw new ArgumentOutOfRangeException(nameof(alas),  "Alas harus lebih dari 0.");
             }
-
-            if (alas + sisiB <= sisiC ||
-                alas + sisiC <= sisiB ||
-                sisiB + sisiC <= alas)
+            if (tinggi <= 0)
             {
-                throw new ArgumentException(
-                    "Panjang sisi tidak membentuk segitiga yang valid.");
+                throw new ArgumentOutOfRangeException(nameof(tinggi),  "Tinggi harus lebih dari 0.");
+            }
+            if (sisi1 <= 0 || sisi2 <= 0 || sisi3 <= 0)
+            {
+                throw new ArgumentException("Sisi harus lebih dari 0.");
+            }
+            if (sisi1 + sisi2 <= sisi3 ||
+                sisi1 + sisi3 <= sisi2 ||
+                sisi2 + sisi3 <= sisi1)
+            {
+                throw new ArgumentException("Sisi tidak membentuk segitiga.");
             }
 
             Alas = alas;
             Tinggi = tinggi;
-            SisiB = sisiB;
-            SisiC = sisiC;
+            SisiA = sisi1;
+            SisiB = sisi2;
+            SisiC = sisi3;
         }
 
         public double HitungLuas()
         {
-            return 0.5 * Alas * Tinggi;
+            return (Alas * Tinggi)/2;
         }
 
         public double HitungKeliling()
         {
-            return Alas + SisiB + SisiC;
+            return SisiA + SisiB + SisiC;
         }
     }
 }

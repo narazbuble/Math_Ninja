@@ -1,8 +1,8 @@
-namespace MathNinja.Logic
+namespace MathNinja.Logika;
+
+public interface IBangunDatar
 {
-    public interface IBangunDatar
-    {
-        double HitungLuas();
-        double HitungKeliling();
-    }
+    double HitungLuas();
+    double HitungKeliling();
+    string TampilkanRumus();
 }

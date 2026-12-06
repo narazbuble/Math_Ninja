@@ -8,6 +8,10 @@
 
   <ItemGroup>
     <Compile Remove="MathNinja.Test/**/*.cs" />
+    <Compile Remove="Math_Ninja.UI/**/*.cs" />
+    <Compile Remove="TesPenyimpananJson.cs" />
+    <Compile Remove="bin/**/*.cs" />
+    <Compile Remove="obj/**/*.cs" />
   </ItemGroup>
 
 </Project>

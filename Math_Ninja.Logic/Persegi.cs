@@ -1,4 +1,4 @@
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public class Persegi : IBangunDatar
     {
@@ -21,6 +21,11 @@ namespace MathNinja.Logic
         public double HitungKeliling()
         {
             return 4 * Sisi;
+        }
+
+        public string TampilkanRumus()
+        {
+            return "Luas = sisi x sisi, Keliling = 4 x sisi";
         }
     }
 }

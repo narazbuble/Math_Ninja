@@ -1,4 +1,4 @@
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public class Segitiga : IBangunDatar
     {
@@ -44,6 +44,11 @@ namespace MathNinja.Logic
         public double HitungKeliling()
         {
             return SisiA + SisiB + SisiC;
+        }
+
+        public string TampilkanRumus()
+        {
+            return "Luas = (alas x tinggi) / 2, Keliling = sisi A + sisi B + sisi C";
         }
     }
 }

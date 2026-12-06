@@ -1,4 +1,4 @@
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public class PersegiPanjang : IBangunDatar
     {
@@ -28,6 +28,11 @@ namespace MathNinja.Logic
         public double HitungKeliling()
         {
             return 2 * (Panjang + Lebar);
+        }
+
+        public string TampilkanRumus()
+        {
+            return "Luas = panjang x lebar, Keliling = 2 x (panjang + lebar)";
         }
     }
 }

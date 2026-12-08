@@ -130,6 +130,29 @@ public class ObjekPotong
         return UkuranBagian().All(u => Math.Abs(u - target) <= _toleransiSudut);
     }
 
+    /// <summary>
+    /// Mencari bagian (indeks sesuai UkuranBagian) yang berisi titik klik. -1 bila di luar lingkaran
+    /// atau lingkaran belum terpotong. Logika ada di sini (bukan di Form) supaya tetap murni (K7).
+    /// </summary>
+    public int CariIndeksBagian(Titik titik)
+    {
+        if (_sudutPotongan.Count < 2) return -1;
+
+        double dx = titik.X - _pusat.X, dy = titik.Y - _pusat.Y;
+        if (Math.Sqrt(dx * dx + dy * dy) > _jariJari) return -1;
+
+        double sudut = HitungSudut(dx, dy);
+        for (int i = 0; i < _sudutPotongan.Count; i++)
+        {
+            double mulai = _sudutPotongan[i];
+            double akhir = _sudutPotongan[(i + 1) % _sudutPotongan.Count];
+            if (akhir <= mulai) akhir += 360;
+            double s = sudut < mulai ? sudut + 360 : sudut;
+            if (s >= mulai && s < akhir) return i;
+        }
+        return -1;
+    }
+
     /// <summary>Umpan balik edukatif untuk anak (bukan hanya benar/salah).</summary>
     public string BuatUmpanBalik()
     {

@@ -1,0 +1,12 @@
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\bin\Debug\net8.0\Math_Ninja.Logic.deps.json
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\bin\Debug\net8.0\Math_Ninja.Logic.dll
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\bin\Debug\net8.0\Math_Ninja.Logic.pdb
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.GeneratedMSBuildEditorConfig.editorconfig
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.AssemblyInfoInputs.cache
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.AssemblyInfo.cs
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.csproj.CoreCompileInputs.cache
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.sourcelink.json
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.dll
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\refint\Math_Ninja.Logic.dll
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.pdb
+C:\n\PBO\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\ref\Math_Ninja.Logic.dll

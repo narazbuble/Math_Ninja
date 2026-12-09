@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\n\\PBO\\Math_Ninja\\Math_Ninja.csproj": {}
+    "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\Math_Ninja.csproj": {}
   },
   "projects": {
-    "C:\\n\\PBO\\Math_Ninja\\Math_Ninja.csproj": {
+    "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\Math_Ninja.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\n\\PBO\\Math_Ninja\\Math_Ninja.csproj",
+        "projectUniqueName": "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\Math_Ninja.csproj",
         "projectName": "Math_Ninja",
-        "projectPath": "C:\\n\\PBO\\Math_Ninja\\Math_Ninja.csproj",
-        "packagesPath": "C:\\Users\\Zaschya\\.nuget\\packages\\",
-        "outputPath": "C:\\n\\PBO\\Math_Ninja\\obj\\",
+        "projectPath": "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\Math_Ninja.csproj",
+        "packagesPath": "C:\\Users\\lenovo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\Zaschya\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"

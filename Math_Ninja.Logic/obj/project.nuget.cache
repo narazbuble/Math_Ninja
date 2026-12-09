@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "31ngvBlbqGY=",
+  "dgSpecHash": "JOPSOtIQv/0=",
   "success": true,
-  "projectFilePath": "C:\\n\\PBO\\Math_Ninja\\Math_Ninja.Logic\\Math_Ninja.Logic.csproj",
+  "projectFilePath": "C:\\Users\\lenovo\\Downloads\\codieng\\pbo\\oopF\\fp\\Math_Ninja\\Math_Ninja.Logic\\Math_Ninja.Logic.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Zaschya\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.31\\microsoft.netcore.app.ref.8.0.31.nupkg.sha512",
-    "C:\\Users\\Zaschya\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.31\\microsoft.windowsdesktop.app.ref.8.0.31.nupkg.sha512",
-    "C:\\Users\\Zaschya\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.31\\microsoft.aspnetcore.app.ref.8.0.31.nupkg.sha512"
+    "C:\\Users\\lenovo\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.31\\microsoft.netcore.app.ref.8.0.31.nupkg.sha512",
+    "C:\\Users\\lenovo\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.31\\microsoft.windowsdesktop.app.ref.8.0.31.nupkg.sha512",
+    "C:\\Users\\lenovo\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.31\\microsoft.aspnetcore.app.ref.8.0.31.nupkg.sha512"
   ],
   "logs": []
 }

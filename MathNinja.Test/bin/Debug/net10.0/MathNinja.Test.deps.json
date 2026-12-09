@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "MathNinja.Test/1.0.0": {
+        "dependencies": {
+          "Math_Ninja.Logic": "1.0.0"
+        },
+        "runtime": {
+          "MathNinja.Test.dll": {}
+        }
+      },
+      "Math_Ninja.Logic/1.0.0": {
+        "runtime": {
+          "Math_Ninja.Logic.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MathNinja.Test/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Math_Ninja.Logic/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

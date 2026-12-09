@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public interface IPenyimpanan
     {

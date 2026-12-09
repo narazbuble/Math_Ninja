@@ -1,4 +1,4 @@
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public class DataRusakException : Exception
     {

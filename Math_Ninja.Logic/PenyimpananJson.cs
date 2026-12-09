@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace MathNinja.Logic
+namespace MathNinja.Logika
 {
     public class PenyimpananJson : IPenyimpanan, IDisposable
     {
@@ -36,7 +36,7 @@ namespace MathNinja.Logic
                 return JsonSerializer.Deserialize<List<DataSkor>>(json) ?? new List<DataSkor>();
             }
             catch (JsonException ex)
-            {
+            {   
                 throw new DataRusakException("Data skor tidak dapat dibaca karena format JSON rusak.", ex);
             }
         }

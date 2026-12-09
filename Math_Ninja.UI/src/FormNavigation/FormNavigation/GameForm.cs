@@ -4,6 +4,8 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using MathNinja.Logika;
+using System.IO;
+using System.Diagnostics;   
 
 namespace FormNavigation
 {
@@ -22,6 +24,8 @@ namespace FormNavigation
         private int _indeksSoal;
         private int _skor;
         private bool _soalSudahDijawab;
+        private readonly IPenyimpanan _penyimpanan;
+        private readonly Stopwatch _stopwatch = new Stopwatch();
 
         // ---- state Phase 1 (slicing) ----
         private ObjekPotong? _objek;
@@ -37,6 +41,7 @@ namespace FormNavigation
         private Label _lblUmpanBalik = null!;
         private TextBox _txtJawaban = null!;
         private Button _btnCek = null!;
+        private RadioButton[] pilihanJawaban = new RadioButton[4];
         private Button _btnUlangi = null!;
         private Button _btnLanjut = null!;
         private Button backButton = null!;
@@ -62,13 +67,33 @@ namespace FormNavigation
             _namaPemain = string.IsNullOrWhiteSpace(namaPemain) ? "Pemain" : namaPemain.Trim();
             _level = level;
             // TODO: gabungkan dengan soal bangun datar (Rizqy) dan soal cerita Hard (Rayza) bila sudah ada.
-            _daftarSoal = DataSoalPecahan.AmbilPerLevel(level);
+            string folderData = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), 
+                "AppData",
+                "LocalLow",
+                "MathNinja"
+            );
+            string lokasiFile = Path.Combine(folderData, "data_skor.json");
+            _penyimpanan = new PenyimpananJson(lokasiFile);
+            List<Soal> daftarSoal = new List<Soal>();
+
+            // soal pecahan
+            daftarSoal.AddRange(DataSoalPecahan.AmbilPerLevel(level));
+
+            // soal bangun datar
+            daftarSoal.AddRange(DataSoalBangunDatar.AmbilPerLevel(level));
+
+            _daftarSoal = daftarSoal;
 
             InitializeForm();
             InitializeControls();
 
             // Soal dimulai setelah form tampil, supaya ukuran kanvas sudah final
-            Shown += (s, e) => MulaiSoal(0);
+            Shown += (s, e) =>
+            {
+                _stopwatch.Start();
+                MulaiSoal(0);
+            };
         }
 
         private void InitializeForm()
@@ -102,23 +127,75 @@ namespace FormNavigation
             _panelAtas.Controls.AddRange(new Control[] { backButton, _lblInfo, _lblSoal });
 
             // ---------- panel bawah: umpan balik + tombol ----------
-            _panelBawah = new Panel { Dock = DockStyle.Bottom, Height = 200, BackColor = Color.White };
+            _panelBawah = new Panel
+            {
+                Dock = DockStyle.Bottom,
+                Height = 250,
+                BackColor = Color.White
+            };
 
             _lblUmpanBalik = new Label
             {
                 Location = new Point(10, 8),
-                Size = new Size(1250, 124),
+                Size = new Size(1250, 65),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
             };
-            _txtJawaban = new TextBox { Location = new Point(10, 146), Width = 240, Visible = false };
-            _btnCek = new Button { Text = "Cek Jawaban", Location = new Point(270, 140), Size = new Size(190, 46) };
-            _btnUlangi = new Button { Text = "Ulangi", Location = new Point(480, 140), Size = new Size(130, 46) };
-            _btnLanjut = new Button { Text = "Lanjut", Location = new Point(630, 140), Size = new Size(150, 46), Enabled = false };
+
+            _txtJawaban = new TextBox
+            {
+                Location = new Point(10, 85),
+                Width = 240,
+                Visible = false
+            };
+
+            // Buat empat pilihan jawaban
+            for (int i = 0; i < 4; i++)
+            {
+                pilihanJawaban[i] = new RadioButton
+                {
+                    Location = new Point(10 + (i * 310), 85),
+                    Size = new Size(300, 45),
+                    Font = new Font("Segoe UI", 14f),
+                    Visible = false
+                };
+
+                _panelBawah.Controls.Add(pilihanJawaban[i]);
+            }
+
+            _btnCek = new Button
+            {
+                Text = "Cek Jawaban",
+                Location = new Point(270, 170),
+                Size = new Size(190, 46)
+            };
+
+            _btnUlangi = new Button
+            {
+                Text = "Ulangi",
+                Location = new Point(480, 170),
+                Size = new Size(130, 46)
+            };
+
+            _btnLanjut = new Button
+            {
+                Text = "Lanjut",
+                Location = new Point(630, 170),
+                Size = new Size(150, 46),
+                Enabled = false
+            };
 
             _btnCek.Click += BtnCek_Click;
             _btnUlangi.Click += BtnUlangi_Click;
             _btnLanjut.Click += BtnLanjut_Click;
-            _panelBawah.Controls.AddRange(new Control[] { _lblUmpanBalik, _txtJawaban, _btnCek, _btnUlangi, _btnLanjut });
+
+            _panelBawah.Controls.AddRange(new Control[]
+            {
+                _lblUmpanBalik,
+                _txtJawaban,
+                _btnCek,
+                _btnUlangi,
+                _btnLanjut
+            });
 
             // ---------- kanvas game ----------
             _kanvas = new KanvasGame { Dock = DockStyle.Fill, BackColor = Color.FromArgb(255, 248, 225) };
@@ -160,14 +237,40 @@ namespace FormNavigation
                 SiapkanObjekPotong(sp);
                 _txtJawaban.Visible = false;
                 _btnUlangi.Visible = true;
-                _lblUmpanBalik.Text = "Tebas lingkaran (lewat titik tengah, atau mulai dari titik tengah), lalu klik bagian yang diminta soal.";
+
+                foreach (RadioButton pilihan in pilihanJawaban)
+                    pilihan.Visible = false;
+
+                _lblUmpanBalik.Text =
+                    "Tebas lingkaran, lalu klik bagian yang diminta soal.";
+            }
+            else if (soal is SoalBangunDatar sb)
+            {
+                _objek = null;
+                _txtJawaban.Visible = false;
+                _btnUlangi.Visible = false;
+
+                for (int i = 0; i < pilihanJawaban.Length; i++)
+                {
+                    pilihanJawaban[i].Text = sb.PilihanJawaban[i];
+                    pilihanJawaban[i].Checked = false;
+                    pilihanJawaban[i].Visible = true;
+                }
+
+                _lblUmpanBalik.Text = "Pilih salah satu jawaban A, B, C, atau D.";
             }
             else
             {
                 _objek = null;
                 _txtJawaban.Visible = true;
                 _btnUlangi.Visible = false;
-                _lblUmpanBalik.Text = "Hitung jawabannya, tulis di kolom, lalu tekan Cek Jawaban.";
+
+                foreach (RadioButton pilihan in pilihanJawaban)
+                    pilihan.Visible = false;
+
+                _lblUmpanBalik.Text =
+                    "Hitung jawabannya, tulis di kolom, lalu tekan Cek Jawaban.";
+
                 _txtJawaban.Focus();
             }
 
@@ -194,9 +297,11 @@ namespace FormNavigation
         private void BtnCek_Click(object? sender, EventArgs e)
         {
             if (_soalSudahDijawab || _daftarSoal.Count == 0) return;
+
             Soal soal = _daftarSoal[_indeksSoal];
             string jawaban;
 
+            // 1. Soal pecahan
             if (soal is SoalPecahan && _objek != null)
             {
                 if (!_objek.SudahSamaBesar())
@@ -204,31 +309,65 @@ namespace FormNavigation
                     _lblUmpanBalik.Text = _objek.BuatUmpanBalik();
                     return;
                 }
+
                 if (_bagianTerpilih.Count == 0)
                 {
-                    _lblUmpanBalik.Text = "Klik bagian lingkaran yang ingin kamu tunjukkan dulu ya.";
+                    _lblUmpanBalik.Text =
+                        "Klik bagian lingkaran yang ingin kamu tunjukkan dulu ya.";
                     return;
                 }
+
                 jawaban = $"{_bagianTerpilih.Count}/{_objek.JumlahBagianTarget}";
             }
+
+            // 2. Soal bangun datar
+            else if (soal is SoalBangunDatar)
+            {
+                RadioButton? terpilih = null;
+
+                foreach (RadioButton pilihan in pilihanJawaban)
+                {
+                    if (pilihan.Checked)
+                    {
+                        terpilih = pilihan;
+                        break;
+                    }
+                }
+
+                if (terpilih == null)
+                {
+                    _lblUmpanBalik.Text = "Pilih salah satu jawaban dulu ya.";
+                    return;
+                }
+
+                jawaban = terpilih.Text.Substring(0, 1);
+            }
+
+            // 3. Soal cerita atau soal teks
             else
             {
                 if (string.IsNullOrWhiteSpace(_txtJawaban.Text))
                 {
-                    // TODO: ganti dengan InputKosongException dari Rayza bila kontraknya sudah ada
-                    _lblUmpanBalik.Text = "Jawabannya masih kosong, ayo ditulis dulu.";
+                    _lblUmpanBalik.Text =
+                        "Jawabannya masih kosong, ayo ditulis dulu.";
                     return;
                 }
-                jawaban = _txtJawaban.Text;
+
+                jawaban = _txtJawaban.Text.Trim();
             }
 
-            bool benar = soal.CekJawaban(jawaban);   // polimorfisme (K3)
-            if (benar) _skor += PoinPerSoal;
+            bool benar = soal.CekJawaban(jawaban);
+
+            if (benar)
+                _skor += PoinPerSoal;
+
             _soalSudahDijawab = true;
 
             TampilkanKartuRumus(soal, jawaban, benar);
+
             _btnCek.Enabled = false;
             _btnLanjut.Enabled = true;
+
             PerbaruiInfo();
             _kanvas.Invalidate();
         }
@@ -271,6 +410,12 @@ namespace FormNavigation
         // Sasaran event OnLevelSelesai: pindah ke layar hasil (skor disimpan oleh logika lewat IPenyimpanan)
         private void PindahKeLayarHasil(int skor)
         {
+            _stopwatch.Stop();
+            double waktu = _stopwatch.Elapsed.TotalSeconds;
+
+            DataSkor data = new DataSkor(_namaPemain, _level.ToString(), skor, waktu);
+            _penyimpanan.Simpan(data);
+
             MessageBox.Show($"Level selesai! {_namaPemain}, skormu: {skor}.", "Math Ninja",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             // TODO: buka HighScoreForm / layar hasil (UIHasil) di sini
@@ -363,9 +508,25 @@ namespace FormNavigation
             // Mode soal cerita: tidak ada lingkaran, hanya petunjuk
             if (_objek == null)
             {
-                using var format = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString("Hitung jawabannya, tulis di kolom bawah, lalu tekan Cek Jawaban.",
-                    Font, Brushes.DimGray, (RectangleF)_kanvas.ClientRectangle, format);
+                using var format = new StringFormat
+                {
+                    Alignment = StringAlignment.Center,
+                    LineAlignment = StringAlignment.Center
+                };
+
+                string pesan = _indeksSoal < _daftarSoal.Count &&
+                            _daftarSoal[_indeksSoal] is SoalBangunDatar
+                    ? "Pilih jawaban A, B, C, atau D di bagian bawah."
+                    : "Hitung jawabannya, tulis di kolom bawah, lalu tekan Cek Jawaban.";
+
+                g.DrawString(
+                    pesan,
+                    Font,
+                    Brushes.DimGray,
+                    (RectangleF)_kanvas.ClientRectangle,
+                    format
+                );
+
                 return;
             }
 

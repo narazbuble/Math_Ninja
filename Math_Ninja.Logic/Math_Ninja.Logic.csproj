@@ -5,4 +5,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>MathNinja.Logika</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
 </Project>

@@ -5,7 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using MathNinja.Logika;
 using System.IO;
-using System.Diagnostics;   
+using System.Diagnostics;
 
 namespace FormNavigation
 {
@@ -25,7 +25,23 @@ namespace FormNavigation
         private int _skor;
         private bool _soalSudahDijawab;
         private readonly IPenyimpanan _penyimpanan;
-        private readonly Stopwatch _stopwatch = new Stopwatch();
+            private readonly Stopwatch _stopwatch = new Stopwatch();
+
+        // ---- aset buah dan royalty bgm ----
+        private readonly Random _random = new Random();
+        private Image? _gambarBuah;
+        private readonly string[] _daftarBuah =
+        {
+            "apple.png",
+            "mangosteen.png",
+            "orange.png",
+            "peach.png",
+            "tomato.png",
+            "watermelon_1.png",
+            "watermelon_2.png"
+        };
+
+        private readonly PemutarMusik _pemutarMusik = new PemutarMusik();
 
         // ---- state Phase 1 (slicing) ----
         private ObjekPotong? _objek;
@@ -91,6 +107,15 @@ namespace FormNavigation
             // Soal dimulai setelah form tampil, supaya ukuran kanvas sudah final
             Shown += (s, e) =>
             {
+                string lokasiMusik = Path.Combine(
+                    AppContext.BaseDirectory,
+                    "Assets",
+                    "Audio",
+                    "Music",
+                    "gameplay.mp3"
+                );
+                if (File.Exists(lokasiMusik)) _pemutarMusik.Putar(lokasiMusik);
+
                 _stopwatch.Start();
                 MulaiSoal(0);
             };
@@ -234,6 +259,7 @@ namespace FormNavigation
             // Polimorfisme: tampilan menyesuaikan jenis soal
             if (soal is SoalPecahan sp)
             {
+                PilihBuahAcak();
                 SiapkanObjekPotong(sp);
                 _txtJawaban.Visible = false;
                 _btnUlangi.Visible = true;
@@ -287,6 +313,30 @@ namespace FormNavigation
             var pusat = new Titik(ukuran.Width / 2.0, ukuran.Height / 2.0);
             double jariJari = Math.Max(60, Math.Min(ukuran.Width, ukuran.Height) / 2.0 - 30);
             _objek = new ObjekPotong(pusat, jariJari, soal.Penyebut);
+        }
+
+        private void PilihBuahAcak()
+        {
+            string namaBuah = _daftarBuah[_random.Next(_daftarBuah.Length)];
+
+            string lokasiGambar = Path.Combine(
+                AppContext.BaseDirectory,
+                "Assets",
+                "Images",
+                namaBuah
+            );
+
+            if (!File.Exists(lokasiGambar))
+            {
+                _gambarBuah?.Dispose();
+                _gambarBuah = null;
+                return;
+            }
+
+            using Image gambarSumber = Image.FromFile(lokasiGambar);
+
+            _gambarBuah?.Dispose();
+            _gambarBuah = new Bitmap(gambarSumber);
         }
 
         private void PerbaruiInfo()
@@ -534,9 +584,35 @@ namespace FormNavigation
             float r = (float)_objek.JariJari;
             var kotak = new RectangleF((float)pusat.X - r, (float)pusat.Y - r, 2 * r, 2 * r);
 
-            // lingkaran (buah/pizza)
-            using (var isi = new SolidBrush(Color.FromArgb(255, 183, 77)))
+            // Gambar buah dengan bentuk lingkaran
+            if (_gambarBuah != null)
+            {
+                GraphicsState state = g.Save();
+
+                using (GraphicsPath jalur = new GraphicsPath())
+                {
+                    jalur.AddEllipse(kotak);
+                    g.SetClip(jalur);
+                    float pembesar = 1.50f;
+                    RectangleF kotakBuah = new RectangleF(
+                        kotak.X - kotak.Width * (pembesar - 1) / 2,
+                        kotak.Y - kotak.Height * (pembesar - 1) / 2,
+                        kotak.Width * pembesar,
+                        kotak.Height * pembesar
+                    );
+                    float geserX = 0f;
+                    float geserY = -10f;
+                    kotakBuah.Offset(geserX, geserY);
+                    g.DrawImage(_gambarBuah, kotakBuah);
+                }
+
+                g.Restore(state);
+            }
+            else
+            {
+                using var isi = new SolidBrush(Color.FromArgb(255, 183, 77));
                 g.FillEllipse(isi, kotak);
+            }
 
             // bagian terpilih (sudut mulai dan besar sudut dari logika, searah jarum jam seperti GDI+)
             IReadOnlyList<double> sudut = _objek.SudutPotongan;
@@ -561,7 +637,6 @@ namespace FormNavigation
                     float uy = (float)(pusat.Y + r * Math.Sin(rad));
                     g.DrawLine(garis, (float)pusat.X, (float)pusat.Y, ux, uy);
                 }
-                g.DrawEllipse(garis, kotak);
             }
 
             // jejak tebasan yang sedang digerakkan
@@ -602,5 +677,14 @@ namespace FormNavigation
         //          base.OnFormClosed(e);
         //      }
         // =====================================================================
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _gambarBuah?.Dispose();
+            _gambarBuah = null;
+            _pemutarMusik.Dispose();
+
+            base.OnFormClosed(e);
+        }
     }
 }

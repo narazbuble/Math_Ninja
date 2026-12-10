@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Math_Ninja.Logic")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+44c47542fb290ac8f384fbbf8673c56693867ebd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01128ae5a34cf612510c71766edef481b0b50f57")]
 [assembly: System.Reflection.AssemblyProductAttribute("Math_Ninja.Logic")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Math_Ninja.Logic")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

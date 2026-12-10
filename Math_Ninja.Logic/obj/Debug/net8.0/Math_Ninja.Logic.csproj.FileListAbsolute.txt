@@ -22,3 +22,4 @@ C:\Users\lenovo\Downloads\codieng\pbo\oopF\fp\Math_Ninja\Math_Ninja.Logic\obj\De
 C:\Users\lenovo\Downloads\codieng\pbo\oopF\fp\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\refint\Math_Ninja.Logic.dll
 C:\Users\lenovo\Downloads\codieng\pbo\oopF\fp\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.pdb
 C:\Users\lenovo\Downloads\codieng\pbo\oopF\fp\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\ref\Math_Ninja.Logic.dll
+C:\Users\lenovo\Downloads\codieng\pbo\oopF\fp\Math_Ninja\Math_Ninja.Logic\obj\Debug\net8.0\Math_Ninja.Logic.csproj.AssemblyReference.cache

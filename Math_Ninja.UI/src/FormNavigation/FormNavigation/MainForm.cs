@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.IO;
 using MathNinja.Logika;
 
 namespace FormNavigation
@@ -9,15 +10,18 @@ namespace FormNavigation
     {
         private Button startGameButton = null!;
         private Button highScoreButton = null!;
+        private Button petunjukButton = null!;
         private Button exitButton = null!;
         private TextBox namaPemainTextBox = null!;
         private ComboBox levelComboBox = null!;
-        private Button petunjukButton = null!;
+        private readonly PemutarMusik _pemutarMusik = new PemutarMusik();
 
         public MainForm()
         {
             InitializeForm();
             InitializeControls();
+
+            Shown += (s, e) => PutarMusikMenu();
         }
 
         private void InitializeForm()
@@ -99,12 +103,19 @@ namespace FormNavigation
                 return;
             }
 
-            Level level = (Level)levelComboBox.SelectedItem!;
-            
-            GameForm gameForm = new GameForm(nama, level);
-            gameForm.FormClosed += (s, args) => this.Show();
-            gameForm.Show();
-            this.Hide();
+                Level level = (Level)levelComboBox.SelectedItem!;
+
+                _pemutarMusik.Hentikan();
+                GameForm gameForm = new GameForm(nama, level);
+
+                gameForm.FormClosed += (s, args) =>
+                {
+                    this.Show();
+                    PutarMusikMenu();
+                };
+
+                gameForm.Show();
+                this.Hide();
         }
 
         private void HighScoreButton_Click(object? sender, EventArgs e)
@@ -122,6 +133,26 @@ namespace FormNavigation
         {
             using PetunjukForm petunjukForm = new PetunjukForm();
             petunjukForm.ShowDialog();
+        }
+
+        private void PutarMusikMenu()
+        {
+            string lokasiMusik = Path.Combine(
+                AppContext.BaseDirectory,
+                "Assets",
+                "Audio",
+                "Music",
+                "menu.mp3"
+            );
+
+            if (File.Exists(lokasiMusik))
+                _pemutarMusik.Putar(lokasiMusik);
+        }
+
+        protected override void OnFormClosed(FormClosedEventArgs e)
+        {
+            _pemutarMusik.Dispose();
+            base.OnFormClosed(e);
         }
     }
 }

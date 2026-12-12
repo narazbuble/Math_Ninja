@@ -3,10 +3,10 @@ using System.Linq;
 namespace MathNinja.Logika;
 
 /// <summary>
-/// 10 soal pecahan untuk Phase 1 (Fraction Challenge): 4 Easy, 3 Medium, 3 Hard.
-/// Id 1-10 (bangun datar: 11-20, soal cerita Hard: 21-30) supaya tidak bentrok antar anggota.
-/// Jumlah bagian yang harus dipotong pemain = Penyebut soal (dipakai SesiPermainan untuk ObjekPotong).
-/// Jawaban diperiksa dengan perkalian silang, jadi 2/6 dan 1/3 sama-sama dianggap benar.
+/// 10 fraction questions for Phase 1 (Fraction Challenge): 4 Easy, 3 Medium, 3 Hard.
+/// IDs 1-10 (geometry questions use IDs 11-30). All questions use a fruit illustration only.
+/// The number of parts the player must slice = Penyebut (used by SesiPermainan for ObjekPotong).
+/// Answers are checked by cross-multiplication, so 2/6 and 1/3 are both accepted.
 /// </summary>
 public static class DataSoalPecahan
 {
@@ -14,65 +14,65 @@ public static class DataSoalPecahan
     {
         // ---------- EASY ----------
         new SoalPecahan(1,
-            "Potong lingkaran menjadi 2 bagian sama besar. Tunjukkan 1 bagian!",
+            "Slice this fruit into 2 equal parts. Select 1 part.",
             1, 2,
-            "Lingkaran dibagi 2 sama besar, jadi penyebutnya 2. Kamu mengambil 1 bagian, jadi pembilangnya 1. Pecahannya 1/2 (setengah).",
+            "The fruit is sliced into 2 equal parts, so the denominator is 2. You select 1 part, so the numerator is 1. The fraction is 1/2 (one half).",
             Level.Easy),
 
         new SoalPecahan(2,
-            "Potong lingkaran menjadi 4 bagian sama besar. Tunjukkan 1 bagian!",
+            "Slice this fruit into 4 equal parts. Select 1 part.",
             1, 4,
-            "Lingkaran dibagi 4 sama besar, jadi penyebutnya 4. Kamu mengambil 1 bagian, jadi pembilangnya 1. Pecahannya 1/4 (seperempat).",
+            "The fruit is sliced into 4 equal parts, so the denominator is 4. You select 1 part, so the numerator is 1. The fraction is 1/4 (one quarter).",
             Level.Easy),
 
         new SoalPecahan(3,
-            "Potong lingkaran menjadi 3 bagian sama besar. Tunjukkan 1 bagian!",
+            "Slice this fruit into 3 equal parts. Select 1 part.",
             1, 3,
-            "Lingkaran dibagi 3 sama besar, jadi penyebutnya 3. Kamu mengambil 1 bagian, jadi pembilangnya 1. Pecahannya 1/3 (sepertiga).",
+            "The fruit is sliced into 3 equal parts, so the denominator is 3. You select 1 part, so the numerator is 1. The fraction is 1/3 (one third).",
             Level.Easy),
 
         new SoalPecahan(4,
-            "Eka punya pizza bulat. Potong pizza menjadi 4 bagian sama besar. Eka makan 3 bagian. Berapa pecahan pizza yang dimakan Eka?",
+            "Slice this fruit into 4 equal parts. Select 3 parts.",
             3, 4,
-            "Pizza dibagi 4 sama besar, jadi penyebutnya 4. Eka makan 3 bagian, jadi pembilangnya 3. Pecahan yang dimakan Eka adalah 3/4 (tiga perempat).",
+            "The fruit is sliced into 4 equal parts, so the denominator is 4. You select 3 parts, so the numerator is 3. The fraction is 3/4 (three quarters).",
             Level.Easy),
 
         // ---------- MEDIUM ----------
         new SoalPecahan(5,
-            "Roti bulat dipotong menjadi 8 bagian sama besar. Eka makan 3 bagian. Berapa pecahan roti yang masih tersisa?",
+            "Slice this fruit into 8 equal parts. Select 5 parts.",
             5, 8,
-            "Roti dibagi 8 sama besar, jadi penyebutnya 8. Roti yang sudah dimakan 3 bagian, sisanya 8 - 3 = 5 bagian. Pecahan roti yang tersisa adalah 5/8.",
+            "The fruit is sliced into 8 equal parts, so the denominator is 8. You select 5 parts, so the numerator is 5. The fraction is 5/8 (five eighths).",
             Level.Medium),
 
         new SoalPecahan(6,
-            "Potong coklat bulat menjadi 6 bagian sama besar. Tunjukkan 2 bagian!",
+            "Slice this fruit into 6 equal parts. Select 2 parts.",
             2, 6,
-            "Coklat dibagi 6 sama besar, jadi penyebutnya 6. Kamu mengambil 2 bagian, jadi pembilangnya 2. Pecahannya 2/6. Tahukah kamu? 2/6 sama besar dengan 1/3, jadi 1/3 juga benar.",
+            "The fruit is sliced into 6 equal parts, so the denominator is 6. You select 2 parts, so the numerator is 2. The fraction is 2/6. Did you know? 2/6 is equal to 1/3, so 1/3 is also correct.",
             Level.Medium),
 
         new SoalPecahan(7,
-            "Potong lingkaran menjadi 5 bagian sama besar. Tunjukkan 2 bagian!",
+            "Slice this fruit into 5 equal parts. Select 2 parts.",
             2, 5,
-            "Lingkaran dibagi 5 sama besar, jadi penyebutnya 5. Kamu mengambil 2 bagian, jadi pembilangnya 2. Pecahannya 2/5. Tips: untuk jumlah bagian ganjil, tebas dari titik tengah ke tepi.",
+            "The fruit is sliced into 5 equal parts, so the denominator is 5. You select 2 parts, so the numerator is 2. The fraction is 2/5 (two fifths). Tip: to make an odd number of equal parts, slice from the centre to the edge.",
             Level.Medium),
 
         // ---------- HARD ----------
         new SoalPecahan(8,
-            "Kue bulat dipotong menjadi 8 bagian sama besar. Eka makan 2 bagian dan Budi makan 3 bagian. Berapa pecahan kue yang masih tersisa?",
+            "Slice this fruit into 8 equal parts. Select 3/8 of the fruit.",
             3, 8,
-            "Kue dibagi 8 sama besar, jadi penyebutnya 8. Yang dimakan 2 + 3 = 5 bagian. Sisanya 8 - 5 = 3 bagian. Pecahan kue yang tersisa adalah 3/8.",
+            "The denominator 8 tells you to slice the fruit into 8 equal parts. The numerator 3 tells you to select 3 of them. The fraction is 3/8 (three eighths).",
             Level.Hard),
 
         new SoalPecahan(9,
-            "Pizza dipotong menjadi 6 bagian sama besar. Adik makan 1 bagian dan Eka makan 2 bagian. Berapa pecahan pizza yang sudah dimakan?",
+            "Slice this fruit into 6 equal parts. Select 3/6 of the fruit.",
             3, 6,
-            "Pizza dibagi 6 sama besar, jadi penyebutnya 6. Yang dimakan 1 + 2 = 3 bagian. Pecahannya 3/6. Tahukah kamu? 3/6 sama besar dengan 1/2 (setengah), jadi 1/2 juga benar.",
+            "The denominator 6 tells you to slice the fruit into 6 equal parts. The numerator 3 tells you to select 3 of them. The fraction is 3/6. Did you know? 3/6 is equal to 1/2 (one half), so 1/2 is also correct.",
             Level.Hard),
 
         new SoalPecahan(10,
-            "Potong lingkaran menjadi 7 bagian sama besar. Tunjukkan 4 bagian!",
+            "Slice this fruit into 7 equal parts. Select 4/7 of the fruit.",
             4, 7,
-            "Lingkaran dibagi 7 sama besar, jadi penyebutnya 7. Kamu mengambil 4 bagian, jadi pembilangnya 4. Pecahannya 4/7. Tips: tebas dari titik tengah ke tepi, setiap bagian besarnya sama.",
+            "The denominator 7 tells you to slice the fruit into 7 equal parts. The numerator 4 tells you to select 4 of them. The fraction is 4/7 (four sevenths). Tip: slice from the centre to the edge so every part is equal.",
             Level.Hard),
     };
 

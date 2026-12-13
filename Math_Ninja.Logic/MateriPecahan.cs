@@ -1,46 +1,45 @@
 namespace MathNinja.Logika;
 
-/// <summary>Satu kartu materi: judul pendek dan penjelasan ramah anak (kelas 3-4 SD).</summary>
+/// <summary>One lesson card: a short title and a child-friendly explanation (grade 3-4).</summary>
 public record KartuMateri(string Judul, string Isi);
 
 /// <summary>
-/// Materi pecahan sederhana yang ditampilkan sebelum/selama Phase 1.
-/// Sumber rujukan: buku teks Kemendikbudristek dan kurikulum Cambridge Mathematics (sesuai proposal);
-/// isinya perlu dikonfirmasi guru (validasi isi, bagian G proposal).
+/// Simple fraction lessons (English, Cambridge style). Reference: Cambridge Primary Mathematics.
+/// The content still has to be confirmed by a teacher (content validation, section G of the proposal).
 /// </summary>
 public static class MateriPecahan
 {
     private static readonly IReadOnlyList<KartuMateri> _kartu = new List<KartuMateri>
     {
-        new("Apa itu pecahan?",
-            "Pecahan adalah bagian dari satu benda utuh yang dibagi sama besar. " +
-            "Contoh: satu pizza dipotong menjadi 4 bagian sama besar. Satu potong adalah satu bagian dari pizza itu."),
+        new("What is a fraction?",
+            "A fraction is a part of a whole thing that is split into equal parts. " +
+            "Example: one apple is cut into 4 equal parts. One piece is one part of the apple."),
 
-        new("Penyebut: banyak bagian seluruhnya",
-            "Angka di bawah garis pecahan disebut penyebut. Penyebut menunjukkan benda dibagi menjadi berapa bagian sama besar. " +
-            "Pada 3/4, penyebutnya 4, artinya benda dibagi menjadi 4 bagian."),
+        new("Denominator: how many parts in all",
+            "The number below the fraction line is the denominator. It tells us how many equal parts the whole is split into. " +
+            "In 3/4 the denominator is 4, so the whole is split into 4 parts."),
 
-        new("Pembilang: bagian yang diambil",
-            "Angka di atas garis pecahan disebut pembilang. Pembilang menunjukkan berapa bagian yang diambil atau dimakan. " +
-            "Pada 3/4, pembilangnya 3, artinya kita mengambil 3 dari 4 bagian."),
+        new("Numerator: the parts we take",
+            "The number above the fraction line is the numerator. It tells us how many parts we take. " +
+            "In 3/4 the numerator is 3, so we take 3 of the 4 parts."),
 
-        new("Bagiannya harus sama besar",
-            "Pecahan hanya benar kalau semua bagiannya sama besar. " +
-            "Kalau satu potongan lebih besar dari yang lain, benda itu belum terbagi menjadi pecahan yang sama."),
+        new("The parts must be equal",
+            "A fraction only works when all the parts are the same size. " +
+            "If one piece is bigger than the others, the whole is not split into equal parts yet."),
 
-        new("Cara membaca pecahan",
-            "1/2 dibaca setengah. 1/3 dibaca sepertiga. 1/4 dibaca seperempat. 3/4 dibaca tiga perempat. " +
-            "Pecahan lain dibaca pembilang dulu, lalu penyebut, misalnya 5/8 dibaca lima per delapan."),
+        new("How to read fractions",
+            "1/2 is one half. 1/3 is one third. 1/4 is one quarter. 3/4 is three quarters. " +
+            "Other fractions are read with the top number first, for example 5/8 is five eighths."),
 
-        new("Pecahan yang sama besar",
-            "Potongan yang banyak bisa jadi sama besar dengan potongan yang sedikit. " +
-            "Contoh: 2/4 pizza sama banyaknya dengan 1/2 pizza, dan 3/6 sama dengan 1/2. " +
-            "Kalau pizza dibagi lebih banyak, potongannya lebih kecil, tetapi kita mengambil lebih banyak potongan."),
+        new("Equivalent fractions",
+            "Different fractions can show the same amount. " +
+            "Example: 2/4 of an orange is the same as 1/2, and 3/6 is also the same as 1/2. " +
+            "When a fruit is split into more parts the pieces are smaller, but we take more pieces."),
 
-        new("Cara bermain Math Ninja",
-            "Tebas lingkaran menjadi bagian-bagian sama besar sesuai soal. " +
-            "Tebas lurus lewat titik tengah, atau mulai dari titik tengah menuju tepi. " +
-            "Setelah itu, tunjukkan pecahan yang diminta soal."),
+        new("How to play Math Ninja",
+            "Slice the fruit into equal parts, as the question says. " +
+            "Swipe in a straight line through the centre, or start from the centre and swipe to the edge. " +
+            "Then select the parts the question asks for."),
     };
 
     public static IReadOnlyList<KartuMateri> Kartu => _kartu;

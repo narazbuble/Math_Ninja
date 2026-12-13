@@ -157,22 +157,22 @@ public class ObjekPotong
     public string BuatUmpanBalik()
     {
         if (_sudutPotongan.Count == 0)
-            return $"Tebas lingkarannya! Bagi menjadi {_jumlahBagian} bagian sama besar. Mulai dari titik tengah ya.";
+            return $"Slice the fruit into {_jumlahBagian} equal parts. Start from the centre!";
 
         if (SudahSamaBesar())
-            return $"Hebat! Lingkaran terbagi menjadi {_jumlahBagian} bagian sama besar. Setiap bagian adalah 1/{_jumlahBagian}.";
+            return $"Great! The fruit is cut into {_jumlahBagian} equal parts. Each part is 1/{_jumlahBagian}.";
 
         int sekarang = JumlahBagianSaatIni;
         if (sekarang < _jumlahBagian)
-            return $"Baru ada {sekarang} bagian. Kamu butuh {_jumlahBagian} bagian sama besar, tebas lagi!";
+            return $"There are only {sekarang} parts so far. You need {_jumlahBagian} equal parts. Keep slicing!";
         if (sekarang > _jumlahBagian)
-            return $"Terlalu banyak, sudah ada {sekarang} bagian. Coba ulang dengan {_jumlahBagian} bagian.";
+            return $"Too many cuts: there are {sekarang} parts. Press Reset Cuts and make {_jumlahBagian} equal parts.";
 
-        return $"Jumlah bagiannya sudah {_jumlahBagian}, tetapi ukurannya belum sama besar. " +
-               $"Setiap bagian harus sama, yaitu 1/{_jumlahBagian} lingkaran.";
+        return $"There are {_jumlahBagian} parts, but they are not the same size yet. " +
+               $"Every part must be 1/{_jumlahBagian} of the fruit.";
     }
 
-    /// <summary>Menghapus semua potongan (tombol Ulangi).</summary>
+    /// <summary>Menghapus semua potongan (tombol Reset Cuts).</summary>
     public void Ulangi() => _sudutPotongan.Clear();
 
     private bool SudahAda(double sudut)

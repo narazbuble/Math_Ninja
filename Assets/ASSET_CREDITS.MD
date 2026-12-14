@@ -9,8 +9,8 @@
 | tomato.png / tomato.svg | Buah | https://www.svgrepo.com/collection/tropical-and-juicy-fruit/ | CC0 | - |
 | watermelon_1.png / watermelon_1.svg | Buah | https://www.svgrepo.com/collection/tropical-and-juicy-fruit/ | CC0 | - |
 | watermelon_2.png / watermelon_2.svg | Buah | https://www.svgrepo.com/collection/tropical-and-juicy-fruit/ | CC0 | - |
-| music_1.mp3 | Musik | URL sumber | Sesuai sumber | Sesuai Ketentuan |
-| music_2.mp3 | Musik | URL sumber | Sesuai sumber | Sesuai Ketentuan |
+| music_1.mp3 | Musik | https://pixabay.com/music/search/children%20game/ | Sesuai sumber | Sesuai Ketentuan |
+| music_2.mp3 | Musik | https://pixabay.com/music/search/children%20game/ | Sesuai sumber | Sesuai Ketentuan |
 
 Catatan:
 - Seluruh aset digunakan untuk proyek Math Ninja.

@@ -91,3 +91,47 @@
 - **Prompt:** "Bantu saya memahami cara menguji fitur yang sudah dibuat dan menjelaskan kode agar bisa saya pahami untuk ujian lisan."
 - **Dipakai:** AI membantu menyusun skenario pengujian, menjelaskan fungsi method dan kelas, serta memberikan arahan pemeriksaan hasil build dan aplikasi.
 - **Diubah:** Hasil pengujian dicatat berdasarkan hasil yang benar-benar diperoleh ketika aplikasi dijalankan.
+
+## Entri Dhanishara
+
+### 1. Hierarki Soal (Soal, SoalPecahan, SoalCerita)
+
+- **Prompt:** "Bantu saya mengerjakan bagian saya: abstract class Soal, SoalPecahan, dan SoalCerita (K3). Apa yang harus dikerjakan dulu?"
+- **Dipakai:** AI memberi struktur abstract class `Soal` dengan method abstract `CekJawaban()`, constructor chaining, dan pengecekan jawaban pecahan dengan perkalian silang di `SoalPecahan`.
+- **Diubah:** Kode direvisi agar sesuai proposal (K3) dan namespace `MathNinja.Logika`.
+
+### 2. Logika Slicing (ObjekPotong)
+
+- **Prompt:** "Lanjutkan ke ObjekPotong: logika tebasan untuk membagi buah menjadi bagian sama besar."
+- **Dipakai:** AI memberi logika `ObjekPotong`: sudut potongan dari `Math.Atan2`, validasi tebasan lewat titik tengah, pengecekan bagian sama besar dengan toleransi sudut, dan `CariIndeksBagian()` untuk memilih bagian yang diklik.
+- **Diubah:** Draf awal ditulis ulang karena ada kesalahan. Logika dipisahkan dari `System.Windows.Forms` (K7) dan umpan balik diubah ke bahasa Inggris.
+
+### 3. Soal dan Materi Pecahan
+
+- **Prompt:** "Buatkan 10 soal pecahan beserta pembahasan dan materi pecahan."
+- **Dipakai:** AI menyusun `DataSoalPecahan` (soal, pembahasan) dan `MateriPecahan` (kartu materi).
+- **Diubah:** Soal disesuaikan menjadi sederhana dengan ilustrasi buah saja, tanpa kata selain "fruit", ditulis dalam bahasa Inggris gaya Cambridge, dan dibagi per level (Easy 4, Medium 3, Hard 3).
+
+### 4. Struktur Level dan Soal Bangun Datar
+
+- **Prompt:** "Menurutmu satu level bagusnya berapa soal dan pembagiannya bagaimana?" dan "Gunakan soal bangun datar yang sudah ada sebagai acuan, ubah seperlunya."
+- **Dipakai:** AI mengusulkan 10 soal per level dan menyusun `DataSoalBangunDatar` (20 soal) dengan gaya soal langsung, cerita singkat, dan cerita panjang. Kunci jawaban A–D disebar merata.
+- **Diubah:** Pembagian level (pecahan 4/3/3, bangun datar 6/7/7) dan definisi tingkat kesulitan ditentukan kelompok. Soal dari draf Rizqy dijadikan acuan, soal klasifikasi bangun dihapus, dan semua teks diterjemahkan ke bahasa Inggris.
+
+### 5. Layar Permainan (GameForm / UILevel)
+
+- **Prompt:** "Bagaimana UILevel? Saya sudah punya draf GameForm-nya."
+- **Dipakai:** AI menjelaskan peran UILevel dan menyusun `GameForm`: input mouse untuk tebasan, penggambaran buah, alur soal Phase 1 ke Phase 2, dan penyimpanan skor.
+- **Diubah:** `GameForm` digabung dengan soal bangun datar, gambar buah acak, dan musik gameplay yang sudah ada di project.
+
+### 6. Perombakan Tampilan (Tema, MainForm, HighScoreForm, PetunjukForm, ClueGeometri)
+
+- **Prompt:** "Bagaimana agar tampilannya bagus dan menarik, tidak seperti form template? Tombol clue muncul dari buah yang terpotong lalu pindah ke pojok. Penjelasan jawaban salah terpotong. Ubah semuanya ke bahasa Inggris."
+- **Dipakai:** AI menyusun `Tema.cs` (palet warna, kontrol bulat), animasi clue, ilustrasi bangun datar Phase 2, kartu penjelasan jawaban yang bisa di-scroll, layar Home dengan penjelasan, How to Play, High Scores, dan `ClueGeometri` (clue berupa rumus dan tips, bukan jawaban).
+- **Diubah:** Arah desain mengikuti gambar referensi dan permintaan saya: tombol Petunjuk di Home berisi cara bermain, sedangkan clue soal didapat setelah menyelesaikan Phase 1. Syarat mendapat clue adalah minimal separuh soal Phase 1 benar.
+
+### 7. Debugging dan Perbaikan Build
+
+- **Prompt:** Hasil `dotnet build` dan `dotnet run` yang error saya tempel, lalu saya tanya penyebabnya.
+- **Dipakai:** AI membantu menemukan penyebab error: file `GameForm.cs` tertukar isi dengan `ObjekPotong.cs`, project Logic belum punya `.csproj`, enum `ControlStyles` yang salah nama, dan aturan WFO1000 pada properti kontrol.
+- **Diubah:** Struktur folder, `.csproj` project Logic, referensi antarproject, dan properti kontrol diperbaiki, lalu diperiksa kembali dengan `dotnet build`.
